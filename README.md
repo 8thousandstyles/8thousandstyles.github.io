@@ -1,13 +1,13 @@
 # SYS_ARCHITECT — Systems, HPC & Theory Portfolio
 
-A high-performance, brutalist static portfolio and computational workspace built with **Astro** and **React** (Islands Architecture).
+A high-performance, brutalist static portfolio and computational workspace built with **Astro**.
 
 ---
 
 ## Architecture
 
 - **Engine:** Astro (Static Site Generation / SSG)
-- **UI & Islands:** React 19 (Zero-JS static HTML by default, interactive islands where needed)
+- **UI & Components:** Astro Components (Zero-JS static HTML by default)
 - **Typography:** JetBrains Mono (monospaced system readouts) & Inter (clean technical documentation)
 - **Styling:** Vanilla Brutalist CSS (`src/index.css`) with instant zero-flicker Light/Dark mode
 
