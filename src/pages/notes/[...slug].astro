@@ -122,7 +122,6 @@ if (!isCategory && post) {
 
       <div class="flex" style="justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
         <h1 class="mono" style="margin: 0;">/{category}</h1>
-        <span class="badge">{posts.length} {posts.length === 1 ? 'NOTE' : 'NOTES'}</span>
       </div>
 
       {currentCategoryDesc && (
@@ -133,7 +132,7 @@ if (!isCategory && post) {
 
       <div class="flex" style="flex-direction: column; gap: 2rem;">
         {posts.map((entry: any) => {
-          const { title, date, spec, description, tags } = entry.frontmatter || {};
+          const { title, date, description, tags } = entry.frontmatter || {};
           const articleUrl = `/notes/${entry.slugPath}`;
           const noteTitle = title || entry.slugPath.split('/').pop();
 
@@ -141,13 +140,12 @@ if (!isCategory && post) {
             <div class="card">
               <div class="flex" style="justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
                 <h2 class="mono" style="font-size: 1.2rem; margin: 0;">
-                  <a href={articleUrl} class="project-title-link">
+                  <a href={articleUrl} class="project-title-link listing-title-link">
                     {noteTitle}
                   </a>
                 </h2>
                 <div class="flex gap-2" style="align-items: center;">
                   {date && <span class="mono text-dim" style="font-size: 0.8rem;">{date}</span>}
-                  {spec && <span class="badge">{spec}</span>}
                 </div>
               </div>
 
@@ -169,12 +167,6 @@ if (!isCategory && post) {
                   })}
                 </div>
               )}
-
-              <div class="mono" style="border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 1rem; font-size: 0.8rem;">
-                <a href={articleUrl} class="tag-link badge">
-                  Read →
-                </a>
-              </div>
             </div>
           );
         })}
@@ -199,7 +191,6 @@ if (!isCategory && post) {
           <div class="flex gap-4 mono text-dim" style="font-size: 0.8rem; align-items: center; flex-wrap: wrap;">
             {author && <span>AUTHOR: {author}</span>}
             {post.frontmatter?.date && <span>DATE: {post.frontmatter.date}</span>}
-            {post.frontmatter?.spec && <span class="badge">{post.frontmatter.spec}</span>}
           </div>
           {post.frontmatter?.tags && post.frontmatter.tags.length > 0 && (
             <div class="flex mono" style="gap: 0.75rem; font-size: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap;">
@@ -216,7 +207,7 @@ if (!isCategory && post) {
         {headings && headings.length > 0 && (
           <details class="mobile-toc-accordion mono card">
             <summary class="mobile-toc-summary">
-              <span>[ Table of Contents ({headings.length}) ▾ ]</span>
+              <span>Table of Contents ({headings.length}) ▾</span>
             </summary>
             <nav class="mobile-toc-nav">
               {headings.map((h: any) => {

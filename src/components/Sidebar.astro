@@ -128,7 +128,7 @@ const copyright = data.copyright;
     <div class="nav-section" style="margin-top: auto;">
       {showThemeToggle && (
         <button id="theme-toggle-btn" class="theme-toggle-btn" type="button">
-          [ {themeToggleLabel} ]
+          {themeToggleLabel}
         </button>
       )}
       {linksItems.length > 0 && (
@@ -215,7 +215,7 @@ const copyright = data.copyright;
     function updateThemeUI() {
       const isLight = document.body.classList.contains('light-theme');
       if (desktopThemeBtn) {
-        desktopThemeBtn.textContent = `[ Toggle ${isLight ? 'Dark' : 'Light'} Mode ]`;
+        desktopThemeBtn.textContent = `Toggle ${isLight ? 'Dark' : 'Light'} Mode`;
       }
     }
 

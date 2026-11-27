@@ -126,9 +126,6 @@ const categories = Array.from(categoriesMap.entries()).map(([key, data]) => {
                   /{cat.key}
                 </h2>
               </div>
-              <span class="badge">
-                {cat.count} {cat.count === 1 ? 'ENTRY' : 'ENTRIES'}
-              </span>
             </div>
 
             {cat.description && (
@@ -138,7 +135,7 @@ const categories = Array.from(categoriesMap.entries()).map(([key, data]) => {
             )}
 
             <div class="mono text-dim" style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
-              <span style="color: var(--accent);">Browse Category →</span>
+              <span style="color: var(--accent);">Browse Category<span class="tile-arrow">→</span></span>
             </div>
           </a>
         ))}

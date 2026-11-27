@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   --bg: #000000;
@@ -6,8 +6,10 @@
   --fg-dim: #888888;
   --border: #333333;
   --accent: #ff3366;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --code-bg: #0c0c0c;
+  --font-sans: 'Geist', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: 'Space Grotesk', 'JetBrains Mono', monospace;
 }
 
 body.light-theme {
@@ -16,6 +18,7 @@ body.light-theme {
   --fg-dim: #666666;
   --border: #dddddd;
   --accent: #d81b43;
+  --code-bg: #f5f5f5;
 }
 
 html {
@@ -32,6 +35,7 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 1.06rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s, color 0.2s;
@@ -207,7 +211,7 @@ button.active {
 .theme-toggle-btn {
   width: 100%;
   margin-bottom: 1rem;
-  text-align: left;
+  text-align: center;
   white-space: nowrap;
   font-size: 0.75rem;
   padding: 0.5rem 0.65rem;
@@ -257,7 +261,8 @@ body.light-theme .project-content :not(pre) > code {
 }
 
 .project-content pre {
-  background: #111;
+  background: var(--code-bg);
+  color: var(--fg);
   border: 1px solid var(--border);
   padding: 1rem;
   margin-bottom: 0.75rem;
@@ -286,6 +291,31 @@ body.light-theme .project-content :not(pre) > code {
   text-decoration: none;
 }
 
+/* Listing titles carry their own affordance - no separate Read button needed */
+.listing-title-link::after {
+  content: '→';
+}
+
+/* Shared trailing-arrow placement for listing titles and link tiles */
+.listing-title-link::after,
+.tile-arrow {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.8em;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.85;
+  vertical-align: 0.02em;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.listing-title-link:hover::after,
+a:hover .tile-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
 /* Blog Article Content */
 .blog-article-content h2,
 .blog-article-content h3,
@@ -298,39 +328,46 @@ body.light-theme .project-content :not(pre) > code {
 .blog-article-content h2::after,
 .blog-article-content h3::after,
 .blog-article-content h4::after {
-  content: ' #';
   opacity: 0;
   color: var(--fg-dim);
   font-size: 0.8em;
   font-weight: normal;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
+
+.blog-article-content h2::after { content: ' #H2'; }
+.blog-article-content h3::after { content: ' #H3'; }
+.blog-article-content h4::after { content: ' #H4'; }
 
 .blog-article-content h2:hover::after,
 .blog-article-content h3:hover::after,
 .blog-article-content h4:hover::after {
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 .blog-article-content h2 {
-  font-family: var(--font-mono);
-  font-size: 1.3rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+  font-size: 1.45rem;
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
   color: var(--fg);
 }
 
 .blog-article-content h3 {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+  font-size: 1.23rem;
   margin-top: 1.75rem;
   margin-bottom: 0.5rem;
   color: var(--fg);
 }
 
 .blog-article-content h4 {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+  font-size: 1.06rem;
   margin-top: 1.25rem;
   margin-bottom: 0.4rem;
   color: var(--fg);
@@ -379,20 +416,21 @@ body.light-theme .project-content :not(pre) > code {
   text-decoration: none !important;
 }
 
-/* Link Indicator Formatting (with tight spacing) */
+/* Link Indicator Formatting */
 .blog-article-content a:not(.toc-link)::after,
 .project-content a:not(.tag-link):not(.project-title-link)::after,
 .home-prose a:not(.tag-link)::after,
 .focus-area-desc a:not(.tag-link)::after {
   font-size: 0.8em;
   line-height: 1;
-  margin-left: 0.2rem;
+  margin-left: 0.3rem;
   display: inline-block;
+  vertical-align: 0.05em;
   opacity: 0.85;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-/* External Links: ↗ with tight spacing */
+/* External Links: ↗ */
 .blog-article-content a[href^="http"]:not(.toc-link)::after,
 .blog-article-content a[href^="//"]:not(.toc-link)::after,
 .blog-article-content a[target="_blank"]:not(.toc-link)::after,
@@ -406,7 +444,6 @@ body.light-theme .project-content :not(pre) > code {
 .focus-area-desc a[href^="//"]:not(.tag-link)::after,
 .focus-area-desc a[target="_blank"]:not(.tag-link)::after {
   content: '↗';
-  vertical-align: 0.08em;
 }
 
 .blog-article-content a[href^="http"]:not(.toc-link):hover::after,
@@ -421,17 +458,16 @@ body.light-theme .project-content :not(pre) > code {
 .focus-area-desc a[href^="http"]:not(.tag-link):hover::after,
 .focus-area-desc a[href^="//"]:not(.tag-link):hover::after,
 .focus-area-desc a[target="_blank"]:not(.tag-link):hover::after {
-  transform: translate(1px, -1px);
+  transform: translateX(2px);
   opacity: 1;
 }
 
-/* Internal Local Links: → with tight spacing */
+/* Internal Local Links: → */
 .blog-article-content a:not([href^="http"]):not([href^="//"]):not([href^="#"]):not(.toc-link)::after,
 .project-content a:not([href^="http"]):not([href^="//"]):not([href^="#"]):not(.tag-link):not(.project-title-link)::after,
 .home-prose a:not([href^="http"]):not([href^="//"]):not([href^="#"]):not(.tag-link)::after,
 .focus-area-desc a:not([href^="http"]):not([href^="//"]):not([href^="#"]):not(.tag-link)::after {
   content: '→';
-  vertical-align: 0.02em;
 }
 
 .blog-article-content a:not([href^="http"]):not([href^="//"]):not([href^="#"]):not(.toc-link):hover::after,
@@ -516,7 +552,8 @@ body.light-theme pre code {
 }
 
 .blog-article-content pre {
-  background: #0c0c0c;
+  background: var(--code-bg);
+  color: var(--fg);
   border: 1px solid var(--border);
   padding: 1.25rem;
   margin-top: 1rem;
@@ -531,7 +568,7 @@ body.light-theme pre code {
   margin-bottom: 1.75rem;
   border: 1px solid var(--border);
   border-radius: 2px;
-  background-color: #0c0c0c;
+  background-color: var(--code-bg);
   overflow: hidden;
 }
 
@@ -540,7 +577,7 @@ body.light-theme pre code {
   justify-content: space-between;
   align-items: center;
   padding: 0.35rem 0.85rem;
-  background-color: #0c0c0c;
+  background-color: var(--code-bg);
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -570,7 +607,7 @@ body.light-theme pre code {
 .copy-code-btn:hover {
   color: var(--fg);
   border-color: var(--border);
-  background: #1c1c1c;
+  background: rgba(127, 127, 127, 0.18);
 }
 
 .copy-code-btn.copied {
@@ -579,10 +616,13 @@ body.light-theme pre code {
   background: rgba(255, 51, 102, 0.12) !important;
 }
 
-.code-block-container pre.astro-code {
+.code-block-container pre.astro-code,
+.blog-article-content pre.astro-code,
+.project-content pre.astro-code {
   margin: 0 !important;
   padding: 1.15rem 1.25rem !important;
-  background-color: #0c0c0c !important;
+  background-color: var(--code-bg) !important;
+  color: var(--fg) !important;
   border: none !important;
   border-radius: 0 !important;
   overflow-x: auto;
@@ -595,50 +635,30 @@ body.light-theme pre code {
 
 .blog-article-content pre.astro-code,
 .project-content pre.astro-code {
-  background-color: #0c0c0c !important;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 1.15rem 1.25rem;
-  margin-top: 1.25rem;
-  margin-bottom: 1.75rem;
-  font-family: var(--font-mono) !important;
-  font-size: 0.85rem !important;
-  line-height: 1.6 !important;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.75rem !important;
 }
 
-/* Light Theme overrides for terminal code blocks */
-body.light-theme .code-block-container {
-  border-color: #333333;
-  background-color: #0c0c0c;
+/* The wrapper already draws the box - the pre inside it must not draw a second one */
+.code-block-container pre.astro-code {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
 }
 
-body.light-theme .code-block-header {
-  background-color: #0c0c0c;
-  border-bottom: 1px solid #282828;
+/* Normalize Shiki token colors to the site palette */
+.astro-code span {
+  color: var(--fg) !important;
 }
 
-body.light-theme .code-block-lang {
-  color: #888888;
+.astro-code span[style*="color:#6a737d" i] {
+  color: var(--fg-dim) !important;
 }
 
-body.light-theme .copy-code-btn {
-  color: #aaaaaa;
-  border-color: transparent;
-}
-
-body.light-theme .copy-code-btn:hover {
-  color: #ffffff;
-  background: #242424;
-  border-color: #444444;
-}
-
-body.light-theme .code-block-container pre.astro-code,
-body.light-theme .blog-article-content pre.astro-code,
-body.light-theme .project-content pre.astro-code {
-  background-color: #0c0c0c !important;
+.astro-code span[style*="color:#f97583" i] {
+  color: var(--accent) !important;
 }
 
 /* Article Layout with Right-Side TOC */
@@ -675,7 +695,8 @@ body.light-theme .project-content pre.astro-code {
 
 .toc-header {
   display: block;
-  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
@@ -689,7 +710,8 @@ body.light-theme .project-content pre.astro-code {
 }
 
 .toc-link {
-  font-size: 0.8rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
   color: var(--fg-dim);
   text-decoration: none !important;
   line-height: 1.4;
@@ -710,7 +732,7 @@ body.light-theme .project-content pre.astro-code {
 
 .toc-link.toc-sub {
   padding-left: 0.85rem;
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   opacity: 0.8;
 }
 
@@ -720,7 +742,7 @@ body.light-theme .project-content pre.astro-code {
 
 .toc-link.toc-h4 {
   padding-left: 1.65rem;
-  font-size: 0.72rem;
+  font-size: 0.81rem;
   opacity: 0.7;
 }
 
@@ -755,7 +777,8 @@ body.light-theme .project-content pre.astro-code {
   }
   .mobile-toc-summary {
     cursor: pointer;
-    font-size: 0.82rem;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
     color: var(--accent);
     user-select: none;
     outline: none;
@@ -901,26 +924,26 @@ body.light-theme .project-content pre.astro-code {
   }
 
   .blog-article-content {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.65;
   }
 
   .blog-article-content h2 {
-    font-size: 1.2rem;
+    font-size: 1.34rem;
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     word-break: break-word;
   }
 
   .blog-article-content h3 {
-    font-size: 1.05rem;
+    font-size: 1.17rem;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     word-break: break-word;
   }
 
   .blog-article-content h4 {
-    font-size: 0.95rem;
+    font-size: 1.06rem;
     margin-top: 1.2rem;
     word-break: break-word;
   }
@@ -1007,7 +1030,7 @@ body.light-theme .project-content pre.astro-code {
   }
 
   .blog-article-content {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     line-height: 1.6;
   }
 

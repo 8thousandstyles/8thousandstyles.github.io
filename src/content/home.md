@@ -29,12 +29,8 @@ focusAreas:
     desc: "Deep expertise in POSIX compliance, memory management (custom allocators), and high-throughput concurrent processing in C and Rust."
 ---
 
-I am a systems engineer and software researcher specializing in low-latency infrastructure, distributed consensus mode [lol](https://remoji.com)ls, and hardware-accelerated computing. My work emphasizes deterministic execution latencies, cache locality, and mechanical sympathy.
+I am a systems engineer and software researcher specializing in low-latency infrastructure, distributed consensus mode [lol](https://remoji.com) ls, and hardware-accelerated computing. My work emphasizes deterministic execution latencies, cache locality, and mechanical sympathy.
 
 [lol](/notes)
-
-This portfolio serves as an architectural laboratory and repository of runtime benchmarks, distributed algorithms, and systems engineering blueprints. Explore my projects, technical notes, and benchmark reports below.
-
-I am a systems engineer and software researcher specializing in low-latency infrastructure, distributed consensus models, and hardware-accelerated computing. My work emphasizes deterministic execution latencies, cache locality, and mechanical sympathy.
 
 This portfolio serves as an architectural laboratory and repository of runtime benchmarks, distributed algorithms, and systems engineering blueprints. Explore my projects, technical notes, and benchmark reports below.

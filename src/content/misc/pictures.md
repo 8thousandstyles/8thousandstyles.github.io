@@ -1,7 +1,7 @@
 ---
 title: "Pictures"
 description: "Photography captures, visual archives, minimal compositions, and urban scenes."
-draft: true
+# draft: true
 photos:
   - url: "/media/pictures/01-brutalist-facade.jpg"
     title: "Brutalist Geometry I"

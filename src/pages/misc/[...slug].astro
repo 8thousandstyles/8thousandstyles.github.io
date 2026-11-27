@@ -148,7 +148,6 @@ const hasCategoryBody = Boolean(categoryMod?.rawContent?.()?.trim());
 
       <div class="flex" style="justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
         <h1 class="mono" style="margin: 0;">/{category}</h1>
-        <span class="badge">{posts.length} {posts.length === 1 ? 'ESSAY' : 'ESSAYS'}</span>
       </div>
 
       {currentCategoryDesc && (
@@ -173,7 +172,7 @@ const hasCategoryBody = Boolean(categoryMod?.rawContent?.()?.trim());
             <div class="card">
               <div class="flex" style="justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
                 <h2 class="mono" style="font-size: 1.2rem; margin: 0;">
-                  <a href={articleUrl} class="project-title-link">
+                  <a href={articleUrl} class="project-title-link listing-title-link">
                     {noteTitle}
                   </a>
                 </h2>
@@ -188,12 +187,6 @@ const hasCategoryBody = Boolean(categoryMod?.rawContent?.()?.trim());
                   {description}
                 </p>
               )}
-
-              <div class="mono" style="border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 1rem; font-size: 0.8rem;">
-                <a href={articleUrl} class="tag-link badge">
-                  Read →
-                </a>
-              </div>
             </div>
           );
         })}
@@ -257,7 +250,7 @@ const hasCategoryBody = Boolean(categoryMod?.rawContent?.()?.trim());
         {headings && headings.length > 0 && (
           <details class="mobile-toc-accordion mono card">
             <summary class="mobile-toc-summary">
-              <span>[ Table of Contents ({headings.length}) ▾ ]</span>
+              <span>Table of Contents ({headings.length}) ▾</span>
             </summary>
             <nav class="mobile-toc-nav">
               {headings.map((h: any) => {

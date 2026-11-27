@@ -76,7 +76,7 @@ const {
           const copyBtn = document.createElement('button');
           copyBtn.type = 'button';
           copyBtn.className = 'copy-code-btn mono';
-          copyBtn.textContent = '[ Copy ]';
+          copyBtn.textContent = 'Copy';
           copyBtn.setAttribute('aria-label', `Copy ${lang} code`);
 
           let copyTimeout: any = null;
@@ -101,11 +101,11 @@ const {
                 textArea.remove();
               }
 
-              copyBtn.textContent = '[ Copied! ]';
+              copyBtn.textContent = 'Copied!';
               copyBtn.classList.add('copied');
               clearTimeout(copyTimeout);
               copyTimeout = setTimeout(() => {
-                copyBtn.textContent = '[ Copy ]';
+                copyBtn.textContent = 'Copy';
                 copyBtn.classList.remove('copied');
               }, 2000);
             } catch (err) {
